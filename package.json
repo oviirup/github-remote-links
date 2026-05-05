@@ -1,15 +1,19 @@
 {
   "name": "github-remote-links",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "wxt build",
+    "build": "bun run --parallel build:chrome build:firefox",
+    "build:chrome": "wxt build -b chrome",
+    "build:firefox": "wxt build -b firefox",
     "dev": "wxt",
     "format": "biome format --write",
     "lint": "biome check",
     "typecheck": "tsc --noEmit",
-    "zip": "wxt zip"
+    "zip": "bun run --parallel zip:chrome zip:firefox",
+    "zip:chrome": "wxt zip -b chrome",
+    "zip:firefox": "wxt zip -b firefox"
   },
   "dependencies": {
     "github-url-detection": "^11.2.1"
